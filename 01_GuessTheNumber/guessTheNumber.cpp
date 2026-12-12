@@ -32,8 +32,8 @@ int main() {
         cout << "[" + to_string(guessCount) + "] Hádejte: ";
         
         // Check if user inputs whole number and if the input is in correct interval
-        while (!(cin >> isNumber) || isNumber > maxNumber || isNumber < minNumber) {
-            cout << "\n[!] Zadejte, prosím, celé číslo od " + to_string(minNumber) + " do " + to_string(maxNumber) + "!" << endl;
+        while (!(cin >> isNumber) || cin.peek() != '\n' || isNumber > maxNumber || isNumber < minNumber) {
+            cout << "[!] Zadejte, prosím, celé číslo od " + to_string(minNumber) + " do " + to_string(maxNumber) + "!\n" << endl;
             cout << "[" + to_string(guessCount) + "] Hádejte: ";
 
             cin.clear();
@@ -63,6 +63,13 @@ int main() {
         */
     }
 
-    cout << "[=] Správně! Myslel jsem si " + to_string(randomNumber) + "!\n" << endl;
+    // Outro & Continue
+    char pokracovat;
+
+    cout << "[=] Správně! Myslel jsem si " + to_string(randomNumber) + "!" << endl;
+    cout << "-------------------------------------\n\n";
+    cout << "[/] Chcete pokračovat?\n[/] ANO (y), NE (n): ";
+    cin >> pokracovat;
+
     return 0;
 }
