@@ -6,18 +6,19 @@
 using namespace std;
 
 // Random Number Generator
+int minNumber = 1, maxNumber = 100;
 random_device rd;
 mt19937 gen(rd());
-uniform_int_distribution<int> dist(1, 100);
+uniform_int_distribution<int> dist(minNumber, maxNumber);
 
 int randomNumber = dist(gen); // Random Number from 1 to 100
 
-// Main Function
+// Main function
 int main() {
     system("chcp 65001 > nul");  // UTF-8 Terminal Coding
 
     // Intro
-    cout << "\n[/] Myslím si číslo od 1 do 100..." << endl;
+    cout << "\n[/] Myslím si číslo od " + to_string(minNumber) + " do " + to_string(maxNumber) + "... (" + to_string(randomNumber) + ")" << endl;
     cout << "-------------------------------------\n";
 
     // Guessing
@@ -25,11 +26,21 @@ int main() {
     bool isRight = false;
     bool isGreater;
     int guessCount = 1;
+    int isNumber;
 
     while (!isRight) {
         cout << "[" + to_string(guessCount) + "] Hádejte: ";
-        cin >> guessedNumber;
+        
+        // Check if user inputs whole number and if the input is in correct interval
+        while (!(cin >> isNumber) || isNumber > 100 || isNumber < 1) {
+            cout << "\n[!] Zadejte, prosím, celé číslo od " + to_string(minNumber) + " do " + to_string(maxNumber) + "!" << endl;
+            cout << "[" + to_string(guessCount) + "] Hádejte: ";
 
+            cin.clear();
+            cin.ignore(10000, '\n');
+        }
+
+        guessedNumber = isNumber;
         isRight = (guessedNumber == randomNumber);
         isGreater = (guessedNumber > randomNumber);
         guessCount++;
