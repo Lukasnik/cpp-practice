@@ -64,12 +64,12 @@ int main() {
     }
 
     // Outro & Continue
-    char pokracovat;
+    char continueGame;
 
     cout << "[=] Správně! Myslel jsem si " + to_string(randomNumber) + "!" << endl;
     cout << "-------------------------------------\n\n";
     cout << "[/] Chcete pokračovat?\n[/] ANO (y), NE (n): ";
-    cin >> pokracovat;
+    cin >> continueGame;
 
     return 0;
 }
