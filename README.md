@@ -1,4 +1,4 @@
-# C++ Practice (private)
+# C++ Practice
 
 Repository with my practice projects while learning C++.
 
