@@ -1,9 +1,9 @@
 #include <iostream>
 #include <string>
-#include <cstdlib>
-#include <random>
-#include <chrono> // For timing 
-#include <iomanip>
+#include <cstdlib> // Letters like 'ě, š, č, ř...'
+#include <random> // Random numbers
+#include <chrono> // Time
+#include <iomanip> // Decimal precision
 
 using namespace std;
 
@@ -18,7 +18,7 @@ int generateRandomNumber(int minNumber, int maxNumber) {
     return randomNumber;
 }
 
-// CONVERTS SECONDS INTO MORE READABLE FORMAT: '144s' -> '2 min 24 s'
+// CONVERTS SECONDS INTO BETTER FORMAT: '144' -> '2 min 24 s'
 string convertSeconds(int seconds) {
     
     int elapsedSec;
@@ -75,7 +75,7 @@ void playRound(int minNumber, int maxNumber, int randomNumber) {
     int guessCount = 1;
 
     // Intro
-    cout << "\n[/] Myslím si číslo od " << minNumber << " do " << maxNumber << "... (" << randomNumber << ")" << endl;
+    cout << "\n[/] Myslím si číslo od " << minNumber << " do " << maxNumber << "..." << endl; //<< "... (" << randomNumber << ")" << endl;
     cout << "-------------------------------------\n";
 
     // Timer STARTS here
@@ -106,6 +106,32 @@ void playRound(int minNumber, int maxNumber, int randomNumber) {
     cout << "-------------------------------------\n\n";
 }
 
+// CONTINUE GAME WITH NEXT ROUND
+void askNextRound(int minNumber, int maxNumber, int randomNumber) {
+
+    // Ask player if he wants to continue into next round
+    cout << "[P] Chcete pokračovat?" << endl;
+    cout << "[P] ANO (y), NE (n): ";
+
+    // Get decision (y/n)
+    char continueDecision;
+    cin >> continueDecision;
+    cin.clear();
+    cin.ignore(10000, '\n');
+
+    if (continueDecision == 'y' || continueDecision == 'Y') {
+        // Generate another random number
+        int randomNumber2 = generateRandomNumber(minNumber, maxNumber);
+        playRound(minNumber, maxNumber, randomNumber2);
+        askNextRound(minNumber, maxNumber, randomNumber2); // Makes infinite rounds possible, otherwise the game would end after 2. round
+    } else if (continueDecision == 'n' || continueDecision == 'N') {
+        cout << "\n[*] Děkuji za zahrání hry! Konec.";
+    } else {
+        cout << "\n";
+        askNextRound(minNumber, maxNumber, randomNumber);
+    }
+}
+
 // MAIN
 int main() {
     system("chcp 65001 > nul");  // UTF-8 Terminal Coding
@@ -114,14 +140,11 @@ int main() {
     int minNumber = 1, maxNumber = 100;
     int randomNumber = generateRandomNumber(minNumber, maxNumber);
 
-    // Game starts here
+    // Round starts here
     playRound(minNumber, maxNumber, randomNumber);
 
     // Ask player if he wishes to continue playing
-    char continueGame;
-    cout << "[/] Chcete pokračovat?" << endl;
-    cout << "[/] ANO (y), NE (n): ";
-    cin >> continueGame;
-
+    askNextRound(minNumber, maxNumber, randomNumber);
+    
     return 0;
 }
