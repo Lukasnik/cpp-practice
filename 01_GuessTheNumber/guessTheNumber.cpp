@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <random>
 #include <chrono> // For timing 
+#include <iomanip>
 
 using namespace std;
 
@@ -17,7 +18,24 @@ int generateRandomNumber(int minNumber, int maxNumber) {
     return randomNumber;
 }
 
-// GET VALID GUESS FROM USER
+// CONVERTS SECONDS INTO MORE READABLE FORMAT: '144s' -> '2 min 24 s'
+string convertSeconds(int seconds) {
+    
+    int elapsedSec;
+    int elapsedMin;
+    string elapsedText;
+
+    if (seconds >= 60) {
+        elapsedMin = (seconds / 60);
+        elapsedSec = (seconds % 60);
+        elapsedText = to_string(elapsedMin) + " min " + to_string(elapsedSec) + " s";
+    } else {
+        elapsedText = to_string(seconds) + " s";
+    }
+    return elapsedText;
+}
+
+// GET VALID GUESS FROM PLAYER
 int getValidGuess(int guessCount, int minNumber, int maxNumber) {
 
     int isNumber;
@@ -25,7 +43,7 @@ int getValidGuess(int guessCount, int minNumber, int maxNumber) {
     cout << "[" << guessCount << "] Hádejte: ";
     
     while (!(cin >> isNumber) || cin.peek() != '\n' || isNumber > maxNumber || isNumber < minNumber) {
-        cout << "[!] Zadejte, prosím, celé číslo od " << minNumber << " do " << maxNumber << "!\n" << endl;
+        cout << "[!] Zadejte celé číslo od " << minNumber << " do " << maxNumber << "!\n" << endl;
         cout << "[" << guessCount << "] Hádejte: ";
 
         cin.clear();
@@ -40,9 +58,9 @@ void printHint(int isRight, int isGreater, int guessedNumber) {
     if (!isRight) {
         // IF Guessed Number < Random Number
         if (!isGreater) {
-            cout << "[>] Špatně! Hádané číslo je větší než " << guessedNumber << ".\n\n";
+            cout << "[>] Špatně, hádané číslo je větší než " << guessedNumber << ".\n\n";
         } else { 
-            cout << "[<] Špatně! Hádané číslo je menší než " << guessedNumber << ".\n\n"; 
+            cout << "[<] Špatně, hádané číslo je menší než " << guessedNumber << ".\n\n"; 
         }
     }
 }
@@ -60,17 +78,32 @@ void playRound(int minNumber, int maxNumber, int randomNumber) {
     cout << "\n[/] Myslím si číslo od " << minNumber << " do " << maxNumber << "... (" << randomNumber << ")" << endl;
     cout << "-------------------------------------\n";
 
+    // Timer STARTS here
+    auto startTimer = chrono::steady_clock::now();
+
     while (!isRight) {
-        // Check if user entered whole number in correct interval, then save this number into variable
+        // Check if player entered whole number in correct interval, then save this number into variable
         guessedNumber = getValidGuess(guessCount, minNumber, maxNumber);
 
         isRight = (guessedNumber == randomNumber);
         isGreater = (guessedNumber > randomNumber);
         guessCount++;
 
-        // Print hint (higher/lower) if user inputs wrong number
+        // Print hint (higher/lower) if player inputs wrong number
         printHint(isRight, isGreater, guessedNumber);
     }
+
+    // Timer ENDS here
+    auto endTimer = chrono::steady_clock::now();
+    double seconds = (chrono::duration<double>(endTimer - startTimer)).count();
+
+    // Convert seconds into minutes if needed
+    string elapsedText = convertSeconds(seconds);
+
+    // Outro
+    cout << "[=] Správně! Myslel jsem si " << randomNumber << "!" << endl;
+    cout << "[=] Čas: " << elapsedText << endl;
+    cout << "-------------------------------------\n\n";
 }
 
 // MAIN
@@ -84,12 +117,10 @@ int main() {
     // Game starts here
     playRound(minNumber, maxNumber, randomNumber);
 
-    // Outro & Continue
+    // Ask player if he wishes to continue playing
     char continueGame;
-
-    cout << "[=] Správně! Myslel jsem si " << randomNumber << "!" << endl;
-    cout << "-------------------------------------\n\n";
-    cout << "[/] Chcete pokračovat?\n[/] ANO (y), NE (n): ";
+    cout << "[/] Chcete pokračovat?" << endl;
+    cout << "[/] ANO (y), NE (n): ";
     cin >> continueGame;
 
     return 0;
