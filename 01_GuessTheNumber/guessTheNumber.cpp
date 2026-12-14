@@ -10,7 +10,8 @@ using namespace std;
 const string WINDOW_NAME = "\033]0;Guess the Number!\007"; // Changes the name of terminal window
 const string RESET = "\033[0m"; // Reset to default color
 const string CLEAR = "\033[2J\033[3J\033[H"; // Remove all text and return to top left corner
-const string FRAME_C = "\033[38;2;68;68;68m"; // Somewhat grey
+const string BOLD = "\033[1m";
+const string FRAME_C = "\033[90m"; // Somewhat grey
 const string WRONG_C = "\033[38;2;255;102;102m"; // Red-ish
 const string CORRECT_C = "\033[38;2;102;255;102m"; // Green-ish
 
@@ -93,7 +94,7 @@ void playRound(int minNumber, int maxNumber, int randomNumber) {
     // Intro
     cout << CLEAR;
     cout << FRAME_C <<   "╭———————————————————————————————————╮" << RESET;
-    cout << FRAME_C << "\n│" << RESET << " Guess the Number!       (" << minNumber << " - " << maxNumber << ") " << FRAME_C <<"│" << RESET << endl;
+    cout << FRAME_C << "\n│" << RESET << BOLD << " Guess the Number!" << RESET << "       (" << minNumber << " - " << maxNumber << ") " << FRAME_C <<"│" << RESET << endl;
     cout << FRAME_C <<   "╰———————————————————————————————————╯\n" << RESET;
     cout << FRAME_C <<   "╭———————————————————————————————————╮\n\n" << RESET;
 
