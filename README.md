@@ -29,5 +29,5 @@ g++ guessTheNumber.cpp -o guessTheNumber
 **To-Do List:**
 - [x] ~~Add round timer~~
 - [x] ~~Add next round option~~
-- [ ] Translate in-game text into english
-- [ ] Make terminal output prettier (colors, frames, etc.)
+- [x] ~~Translate in-game text into english~~
+- [x] ~~Make terminal window prettier (colors, frames, etc.)~~

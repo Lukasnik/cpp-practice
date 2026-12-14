@@ -3,9 +3,21 @@
 #include <cstdlib> // Letters like 'ě, š, č, ř...'
 #include <random> // Random numbers
 #include <chrono> // Time
-//#include <iomanip> // Decimal precision
 
 using namespace std;
+
+// Terminal User Interface
+const string WINDOW_NAME = "\033]0;Guess the Number!\007"; // Changes the name of terminal window
+const string RESET = "\033[0m"; // Reset to default color
+const string CLEAR = "\033[2J\033[3J\033[H"; // Remove all text and return to top left corner
+const string FRAME_C = "\033[38;2;68;68;68m"; // Somewhat grey
+const string WRONG_C = "\033[38;2;255;102;102m"; // Red-ish
+const string CORRECT_C = "\033[38;2;102;255;102m"; // Green-ish
+
+// SET TERMINAL WINDOW NAME
+void setTerminalName() {
+    cout << WINDOW_NAME;
+}
 
 // GENERATE RANDOM NUMBER
 int generateRandomNumber(int minNumber, int maxNumber) {
@@ -40,11 +52,11 @@ int getValidGuess(int guessCount, int minNumber, int maxNumber) {
 
     int isNumber;
 
-    cout << "[" << guessCount << "] Hádejte: ";
+    cout << " [" << guessCount << "] Guess: ";
     
     while (!(cin >> isNumber) || cin.peek() != '\n' || isNumber > maxNumber || isNumber < minNumber) {
-        cout << "[!] Zadejte celé číslo od " << minNumber << " do " << maxNumber << "!\n" << endl;
-        cout << "[" << guessCount << "] Hádejte: ";
+        cout << " [" << WRONG_C << "!" << RESET << "] Enter a whole number!\n" << endl;
+        cout << " [" << guessCount << "] Guess: ";
 
         cin.clear();
         cin.ignore(10000, '\n');
@@ -58,9 +70,9 @@ void printHint(int isRight, int isGreater, int guessedNumber) {
     if (!isRight) {
         // IF Guessed Number < Random Number
         if (!isGreater) {
-            cout << "[>] Špatně, hádané číslo je větší než " << guessedNumber << ".\n\n";
+            cout << " [" << WRONG_C << ">" << RESET << "] Wrong, higher than " << guessedNumber << ".\n\n";
         } else { 
-            cout << "[<] Špatně, hádané číslo je menší než " << guessedNumber << ".\n\n"; 
+            cout << " [" << WRONG_C << "<" << RESET << "] Wrong, lower than " << guessedNumber << ".\n\n";
         }
     }
 }
@@ -74,9 +86,15 @@ void playRound(int minNumber, int maxNumber, int randomNumber) {
     bool isGreater;
     int guessCount = 1;
 
+    // ╭ — ╮
+    // │   │
+    // ╰ — ╯
+
     // Intro
-    cout << "\n[/] Myslím si číslo od " << minNumber << " do " << maxNumber << "..." << endl; //<< "... (" << randomNumber << ")" << endl;
-    cout << "-------------------------------------\n";
+    cout << CLEAR;
+    cout << FRAME_C <<   "╭———————————————————————————————————╮" << RESET;
+    cout << FRAME_C << "\n│" << RESET << " Guess the Number!       (" << minNumber << " - " << maxNumber << ") " << FRAME_C <<"│" << RESET << endl;
+    cout << FRAME_C <<   "╰———————————————————————————————————╯\n\n" << RESET;
 
     // Timer STARTS here
     auto startTimer = chrono::steady_clock::now();
@@ -101,17 +119,16 @@ void playRound(int minNumber, int maxNumber, int randomNumber) {
     string elapsedText = convertSeconds(seconds);
 
     // Outro
-    cout << "[=] Správně! Myslel jsem si " << randomNumber << "!" << endl;
-    cout << "[=] Čas: " << elapsedText << endl;
-    cout << "-------------------------------------\n\n";
+    cout << " [" << CORRECT_C << "=" << RESET << "] Correct! The number was " << randomNumber << "!" << endl;
+    cout << " [T] Time: " << elapsedText << "\n\n";
+    cout << FRAME_C << "╰———————————————————————————————————╯\n\n" << RESET;
 }
 
 // CONTINUE GAME WITH NEXT ROUND
 void askNextRound(int minNumber, int maxNumber) {
 
     // Ask player if he wants to continue into next round
-    cout << "[P] Chcete pokračovat?" << endl;
-    cout << "[P] ANO (y), NE (n): ";
+    cout << " [P] Play again? (y/n): ";
 
     // Get decision (y/n)
     char continueDecision;
@@ -125,7 +142,7 @@ void askNextRound(int minNumber, int maxNumber) {
         playRound(minNumber, maxNumber, randomNumber2);
         askNextRound(minNumber, maxNumber); // Makes infinite rounds possible, otherwise the game would end after 2. round
     } else if (continueDecision == 'n' || continueDecision == 'N') {
-        cout << "\n[*] Děkuji za zahrání hry! Konec." << endl;
+        cout << "\n[*] Thank you for playing!" << endl;
     } else {
         cout << "\n";
         askNextRound(minNumber, maxNumber);
@@ -134,6 +151,8 @@ void askNextRound(int minNumber, int maxNumber) {
 
 // MAIN
 int main() {
+    // Terminal
+    setTerminalName();
     system("chcp 65001 > nul");  // UTF-8 Terminal Coding
 
     // Generates random number
