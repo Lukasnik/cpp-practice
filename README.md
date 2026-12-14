@@ -12,7 +12,3 @@ Easy console game where you have to guess a number and the game tells you higher
 - [x] ~~Timer~~
 
 - [x] ~~Next Round~~
-
-- [ ] Score System
-
-- [ ] Difficulty System
