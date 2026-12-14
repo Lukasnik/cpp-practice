@@ -94,7 +94,8 @@ void playRound(int minNumber, int maxNumber, int randomNumber) {
     cout << CLEAR;
     cout << FRAME_C <<   "╭———————————————————————————————————╮" << RESET;
     cout << FRAME_C << "\n│" << RESET << " Guess the Number!       (" << minNumber << " - " << maxNumber << ") " << FRAME_C <<"│" << RESET << endl;
-    cout << FRAME_C <<   "╰———————————————————————————————————╯\n\n" << RESET;
+    cout << FRAME_C <<   "╰———————————————————————————————————╯\n" << RESET;
+    cout << FRAME_C <<   "╭———————————————————————————————————╮\n\n" << RESET;
 
     // Timer STARTS here
     auto startTimer = chrono::steady_clock::now();
@@ -152,8 +153,8 @@ void askNextRound(int minNumber, int maxNumber) {
 // MAIN
 int main() {
     // Terminal
-    setTerminalName();
     system("chcp 65001 > nul");  // UTF-8 Terminal Coding
+    setTerminalName();
 
     // Generates random number
     int minNumber = 1, maxNumber = 100;
