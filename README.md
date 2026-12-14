@@ -30,3 +30,4 @@ g++ guessTheNumber.cpp -o guessTheNumber
 - [x] ~~Add round timer~~
 - [x] ~~Add next round option~~
 - [ ] Translate in-game text into english
+- [ ] Make terminal output prettier (colors, frames, etc.)
