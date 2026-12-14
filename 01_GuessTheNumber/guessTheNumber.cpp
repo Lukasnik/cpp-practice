@@ -143,7 +143,7 @@ void askNextRound(int minNumber, int maxNumber) {
         playRound(minNumber, maxNumber, randomNumber2);
         askNextRound(minNumber, maxNumber); // Makes infinite rounds possible, otherwise the game would end after 2. round
     } else if (continueDecision == 'n' || continueDecision == 'N') {
-        cout << "\n[*] Thank you for playing!" << endl;
+        cout << "\n [*] Thank you for playing!" << endl;
     } else {
         cout << "\n";
         askNextRound(minNumber, maxNumber);
