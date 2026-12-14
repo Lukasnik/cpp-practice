@@ -53,11 +53,11 @@ int getValidGuess(int guessCount, int minNumber, int maxNumber) {
 
     int isNumber;
 
-    cout << " [" << guessCount << "] Guess: ";
+    cout << " [" << BOLD << guessCount << RESET << "] Guess: ";
     
     while (!(cin >> isNumber) || cin.peek() != '\n' || isNumber > maxNumber || isNumber < minNumber) {
         cout << " [" << WRONG_C << "!" << RESET << "] Enter a whole number!\n" << endl;
-        cout << " [" << guessCount << "] Guess: ";
+        cout << " [" << BOLD << guessCount << RESET << "] Guess: ";
 
         cin.clear();
         cin.ignore(10000, '\n');
