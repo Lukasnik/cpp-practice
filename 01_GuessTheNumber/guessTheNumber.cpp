@@ -3,7 +3,7 @@
 #include <cstdlib> // Letters like 'ě, š, č, ř...'
 #include <random> // Random numbers
 #include <chrono> // Time
-#include <iomanip> // Decimal precision
+//#include <iomanip> // Decimal precision
 
 using namespace std;
 
@@ -107,7 +107,7 @@ void playRound(int minNumber, int maxNumber, int randomNumber) {
 }
 
 // CONTINUE GAME WITH NEXT ROUND
-void askNextRound(int minNumber, int maxNumber, int randomNumber) {
+void askNextRound(int minNumber, int maxNumber) {
 
     // Ask player if he wants to continue into next round
     cout << "[P] Chcete pokračovat?" << endl;
@@ -123,12 +123,12 @@ void askNextRound(int minNumber, int maxNumber, int randomNumber) {
         // Generate another random number
         int randomNumber2 = generateRandomNumber(minNumber, maxNumber);
         playRound(minNumber, maxNumber, randomNumber2);
-        askNextRound(minNumber, maxNumber, randomNumber2); // Makes infinite rounds possible, otherwise the game would end after 2. round
+        askNextRound(minNumber, maxNumber); // Makes infinite rounds possible, otherwise the game would end after 2. round
     } else if (continueDecision == 'n' || continueDecision == 'N') {
-        cout << "\n[*] Děkuji za zahrání hry! Konec.";
+        cout << "\n[*] Děkuji za zahrání hry! Konec." << endl;
     } else {
         cout << "\n";
-        askNextRound(minNumber, maxNumber, randomNumber);
+        askNextRound(minNumber, maxNumber);
     }
 }
 
@@ -144,7 +144,7 @@ int main() {
     playRound(minNumber, maxNumber, randomNumber);
 
     // Ask player if he wishes to continue playing
-    askNextRound(minNumber, maxNumber, randomNumber);
+    askNextRound(minNumber, maxNumber);
     
     return 0;
 }
