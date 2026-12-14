@@ -6,9 +6,27 @@ Repository with my practice projects while learning C++.
 
 ### *01_GuessTheNumber*
 
-Easy console game where you have to guess a number and the game tells you higher/lower.
+Easy console game where you have to guess a number and the game tells you higher/lower. 
 
-**To-Do List**
-- [x] ~~Timer~~
+**How to Build & Run (Windows):**
 
-- [x] ~~Next Round~~
+```bash
+git clone https://github.com/Lukasnik/cpp-practice.git
+```
+
+```bash 
+g++ guessTheNumber.cpp -o guessTheNumber
+```
+
+```bash
+cd cpp-practice/01_GuessTheNumber
+```
+
+```bash
+./guessTheNumber.exe
+```
+
+**To-Do List:**
+- [x] ~~Add round timer~~
+- [x] ~~Add next round option~~
+- [ ] Translate in-game text into english
