@@ -81,6 +81,18 @@ void updateBoard(char playerInput, char board[gridSize][gridSize], int player) {
     }
 }
 
+// PRINT UPDATED BOARD
+void printUpdatedBoard(char board[gridSize][gridSize]) {
+
+    // Only prints the updated board, nothing else
+    for (int row = 0; row < gridSize; row++) {
+        for (int column = 0; column < gridSize; column++) {
+            cout << board[row][column] << " ";
+        }
+        cout << "\n";
+    }
+}
+
 // MAIN
 int main() {
 
@@ -95,35 +107,19 @@ int main() {
     // GAME LOOP
     while (true) {
 
-        // Player X input
+        // Player X
         player = 1;
-        playerInput = getPlayerInput(player);
+        playerInput = getPlayerInput(player); // Get input from player X
 
-        // Update board for X
-        updateBoard(playerInput, board, player);
+        updateBoard(playerInput, board, player); // Update the board
+        printUpdatedBoard(board); // Print updated board
 
-        // Print board
-        for (int row = 0; row < gridSize; row++) {
-            for (int column = 0; column < gridSize; column++) {
-                cout << board[row][column] << " ";
-            }
-            cout << "\n";
-        }
-
-        // Player Y input
+        // Player Y
         player = 2;
         playerInput = getPlayerInput(player);
 
-        // Update board for Y
         updateBoard(playerInput, board, player);
-
-        // Print board
-        for (int row = 0; row < gridSize; row++) {
-            for (int column = 0; column < gridSize; column++) {
-                cout << board[row][column] << " ";
-            }
-            cout << "\n";
-        }
+        printUpdatedBoard(board);
     }
 
     return 0;
