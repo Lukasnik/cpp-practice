@@ -93,6 +93,72 @@ void printUpdatedBoard(char board[gridSize][gridSize]) {
     }
 }
 
+// PRINT OUTRO
+void printEnd() {
+    cout << "\nTHE GAME ENDED.\n";
+}
+
+// CHECK IF PLAYER WON
+bool checkWin(char board[gridSize][gridSize]) {
+
+    int elementsFound;
+
+    // Find winner OR end game
+    // Based on rows
+    for (int column = 0; column < gridSize; column++) {
+        elementsFound = 0;
+        for (int row = 0; row < gridSize; row++) {
+            if (board[row][column] == 'X') {
+                elementsFound++;
+                
+                if (elementsFound == 3) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    // Based on columns
+    for (int row = 0; row < gridSize; row++) {
+        elementsFound = 0;
+        for (int column = 0; column < gridSize; column++) {
+            if (board[row][column] == 'X') {
+                elementsFound++;
+                
+                if (elementsFound == 3) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    // Based on main diagonal
+    elementsFound = 0;
+    for (int row = 0; row < gridSize; row++) {
+        if (board[row][row] == 'X') {
+            elementsFound++;
+
+            if (elementsFound == 3) {
+                return true;
+            }
+        }
+    }
+
+    // Based on the other diagonal
+    elementsFound = 0;
+    for (int row = 0, column = 2; row <= 2, column >= 0; row++, column--) {
+        if (board[row][column] == 'X') {
+            elementsFound++;
+        
+            if (elementsFound == 3) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
 // MAIN
 int main() {
 
@@ -100,26 +166,43 @@ int main() {
     char board[gridSize][gridSize];
     int player;
     char playerInput;
+    bool endGame = false;
+    int elementsToWin = gridSize;
+    bool playerState = false;
 
     // Start the game (+ send info about board)
     startGame(board);
 
     // GAME LOOP
-    while (true) {
+    while (!endGame) {
 
         // Player X
         player = 1;
         playerInput = getPlayerInput(player); // Get input from player X
 
         updateBoard(playerInput, board, player); // Update the board
-        printUpdatedBoard(board); // Print updated board
 
-        // Player Y
-        player = 2;
-        playerInput = getPlayerInput(player);
+        // Find winner OR end game
+        playerState = checkWin(board);
 
-        updateBoard(playerInput, board, player);
-        printUpdatedBoard(board);
+        // Check game status
+        if (playerState != true) {
+
+            printUpdatedBoard(board); // Print updated board
+
+            // Player Y
+            player = 2;
+            playerInput = getPlayerInput(player);
+
+            updateBoard(playerInput, board, player);
+            printUpdatedBoard(board);
+        } else {
+
+            // End of the game
+            endGame = true;
+            printUpdatedBoard(board); // Print updated board
+            printEnd();
+        }
     }
 
     return 0;
