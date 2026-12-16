@@ -146,7 +146,7 @@ bool checkWin(char board[gridSize][gridSize]) {
 
     // Based on the other diagonal
     elementsFound = 0;
-    for (int row = 0, column = 2; row <= 2, column >= 0; row++, column--) {
+    for (int row = 0, column = 2; row <= 2; row++, column--) {
         if (board[row][column] == 'X') {
             elementsFound++;
         
@@ -167,7 +167,6 @@ int main() {
     int player;
     char playerInput;
     bool endGame = false;
-    int elementsToWin = gridSize;
     bool playerState = false;
 
     // Start the game (+ send info about board)
