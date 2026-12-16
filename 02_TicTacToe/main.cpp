@@ -9,7 +9,7 @@ constexpr int gridSize = 3;
 const string CLEAR = "\033[2J\033[3J\033[H";
 
 // START GAME
-void startGame(char board[gridSize][gridSize]) {
+void createInitialBoard(char board[gridSize][gridSize]) {
 
     /* 
     Thanks to 'char board[gridSize][gridSize]' function knows what type of variable it should wait for.
@@ -56,8 +56,6 @@ char getPlayerInput(int player) {
 // UPDATE BOARD
 void updateBoard(char playerInput, char board[gridSize][gridSize], int player) {
 
-    cout << CLEAR;
-
     // Check who is playing now
     char updateElement;
     char enemyElement;
@@ -84,6 +82,8 @@ void updateBoard(char playerInput, char board[gridSize][gridSize], int player) {
 // PRINT UPDATED BOARD
 void printUpdatedBoard(char board[gridSize][gridSize]) {
 
+    cout << CLEAR;
+
     // Only prints the updated board, nothing else
     for (int row = 0; row < gridSize; row++) {
         for (int column = 0; column < gridSize; column++) {
@@ -93,13 +93,17 @@ void printUpdatedBoard(char board[gridSize][gridSize]) {
     }
 }
 
-// PRINT OUTRO
-void printEnd() {
-    cout << "\nTHE GAME ENDED.\n";
-}
-
 // CHECK IF PLAYER WON
-bool checkWin(char board[gridSize][gridSize]) {
+bool checkWin(char board[gridSize][gridSize], int player) {
+
+    // Check who is playing now
+    char playerSymbol;
+
+    if (player == 1) {
+        playerSymbol = 'X';
+    } else {
+        playerSymbol = 'Y';
+    }
 
     int elementsFound;
 
@@ -108,7 +112,7 @@ bool checkWin(char board[gridSize][gridSize]) {
     for (int column = 0; column < gridSize; column++) {
         elementsFound = 0;
         for (int row = 0; row < gridSize; row++) {
-            if (board[row][column] == 'X') {
+            if (board[row][column] == playerSymbol) {
                 elementsFound++;
                 
                 if (elementsFound == 3) {
@@ -162,47 +166,45 @@ bool checkWin(char board[gridSize][gridSize]) {
 // MAIN
 int main() {
 
-    // Create 3x3 board
+    // Board & game info
     char board[gridSize][gridSize];
     int player;
     char playerInput;
     bool endGame = false;
     bool playerState = false;
+    bool win = true;
 
-    // Start the game (+ send info about board)
-    startGame(board);
+    // Create and print board (+ send info about board)
+    createInitialBoard(board);
 
-    // GAME LOOP
-    while (!endGame) {
-
-        // Player X
+    while (true) {
+        // X
         player = 1;
         playerInput = getPlayerInput(player); // Get input from player X
 
         updateBoard(playerInput, board, player); // Update the board
+        printUpdatedBoard(board);
 
-        // Find winner OR end game
-        playerState = checkWin(board);
+        playerState = checkWin(board, player); // Check if player won or if the game should continue
 
-        // Check game status
-        if (playerState != true) {
+        if (playerState == win) {
+            cout << "\nPlayer X won!";
+            return 0;
+        }
 
-            printUpdatedBoard(board); // Print updated board
+        // Y
+        player = 2;
+        playerInput = getPlayerInput(player); // Get input from player X
 
-            // Player Y
-            player = 2;
-            playerInput = getPlayerInput(player);
+        updateBoard(playerInput, board, player); // Update the board
+        printUpdatedBoard(board);
 
-            updateBoard(playerInput, board, player);
-            printUpdatedBoard(board);
-        } else {
+        playerState = checkWin(board, player); // Check if player won or if the game should continue
 
-            // End of the game
-            endGame = true;
-            printUpdatedBoard(board); // Print updated board
-            printEnd();
+        if (playerState == win) {
+            cout << "\nPlayer Y won!";
+            return 0;
         }
     }
-
     return 0;
 }
