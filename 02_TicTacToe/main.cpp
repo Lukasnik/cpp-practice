@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstdlib>
 
 using namespace std;
 
@@ -94,7 +95,7 @@ void printUpdatedBoard(char board[gridSize][gridSize]) {
 }
 
 // CHECK IF PLAYER WON
-bool checkWin(char board[gridSize][gridSize], int player) {
+bool checkWinState(char board[gridSize][gridSize], int player) {
 
     // Check who is playing now
     char playerSymbol;
@@ -126,7 +127,7 @@ bool checkWin(char board[gridSize][gridSize], int player) {
     for (int row = 0; row < gridSize; row++) {
         elementsFound = 0;
         for (int column = 0; column < gridSize; column++) {
-            if (board[row][column] == 'X') {
+            if (board[row][column] == playerSymbol) {
                 elementsFound++;
                 
                 if (elementsFound == 3) {
@@ -139,7 +140,7 @@ bool checkWin(char board[gridSize][gridSize], int player) {
     // Based on main diagonal
     elementsFound = 0;
     for (int row = 0; row < gridSize; row++) {
-        if (board[row][row] == 'X') {
+        if (board[row][row] == playerSymbol) {
             elementsFound++;
 
             if (elementsFound == 3) {
@@ -151,7 +152,7 @@ bool checkWin(char board[gridSize][gridSize], int player) {
     // Based on the other diagonal
     elementsFound = 0;
     for (int row = 0, column = 2; row <= 2; row++, column--) {
-        if (board[row][column] == 'X') {
+        if (board[row][column] == playerSymbol) {
             elementsFound++;
         
             if (elementsFound == 3) {
@@ -159,8 +160,34 @@ bool checkWin(char board[gridSize][gridSize], int player) {
             }
         }
     }
-
     return false;
+}
+
+// CHECK FOR A TIE
+void checkTieState(int moves) {
+    // Check moves for tie
+    if (moves >= 9) {
+        cout << "\nIt's a tie!";
+        exit(0);
+    }
+}
+
+// MAKING A MOVE (1 player's move at a time)
+void makeMove(int player, char playerSymbol, int& moves, char board[gridSize][gridSize], bool& playing) {
+    
+    char playerInput = getPlayerInput(player); // Get input from player
+    moves++;
+
+    updateBoard(playerInput, board, player); // Update the board
+    printUpdatedBoard(board);
+
+    bool gameState = checkWinState(board, player); // Check if player won or if the game should continue
+
+    bool win = true;
+    if (gameState == win) {
+        cout << "\nPlayer '" << playerSymbol << "' won!";
+        playing = false;
+    }
 }
 
 // MAIN
@@ -169,42 +196,42 @@ int main() {
     // Board & game info
     char board[gridSize][gridSize];
     int player;
-    char playerInput;
-    bool endGame = false;
-    bool playerState = false;
-    bool win = true;
+    int moves = 0;
+    char playerSymbol;
+    bool playing = true;
 
-    // Create and print board (+ send info about board)
+    // Create and print initial board (+ send info about the board)
     createInitialBoard(board);
 
     while (true) {
+        player = 0;
+
         // X
         player = 1;
-        playerInput = getPlayerInput(player); // Get input from player X
+        playerSymbol = 'X';
+        makeMove(player, playerSymbol, moves, board, playing);
 
-        updateBoard(playerInput, board, player); // Update the board
-        printUpdatedBoard(board);
-
-        playerState = checkWin(board, player); // Check if player won or if the game should continue
-
-        if (playerState == win) {
-            cout << "\nPlayer X won!";
-            return 0;
+        if (playing == false) {
+            break;
         }
+
+        // ----------------------------------------------------------- //
+
+        checkTieState(moves); // Check if the game is a tie
+
+        // ----------------------------------------------------------- //
 
         // Y
         player = 2;
-        playerInput = getPlayerInput(player); // Get input from player X
+        playerSymbol = 'Y';
+        makeMove(player, playerSymbol, moves, board, playing);
 
-        updateBoard(playerInput, board, player); // Update the board
-        printUpdatedBoard(board);
-
-        playerState = checkWin(board, player); // Check if player won or if the game should continue
-
-        if (playerState == win) {
-            cout << "\nPlayer Y won!";
-            return 0;
+        if (playing == false) {
+            break;
         }
     }
+
+    // After the game ended
+    cout << "\n\nTHE GAME HAS ENDED.";
     return 0;
 }
