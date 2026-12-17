@@ -18,6 +18,8 @@ const string cO = "\033[91m";
 // START GAME
 void createInitialBoard(char board[gridSize][gridSize]) {
 
+    cout << CLEAR;
+
     /* 
     Thanks to 'char board[gridSize][gridSize]' function knows what type of variable it should wait for.
     Not creating new array.
@@ -282,21 +284,30 @@ void makeMove(int player, char playerSymbol, int& moves, char board[gridSize][gr
     }
 }
 
-// MAIN
-int main() {
-    SetConsoleOutputCP(65001);
-
-    // Board & game info
-    char board[gridSize][gridSize];
-    int player;
-    int moves = 0;
-    char playerSymbol;
-    bool playing = true;
+// Ask for another round
+bool askToPlayAgain() {
+    char answer;
     bool playAgain;
 
-    // Create and print initial board (+ send info about the board)
-    createInitialBoard(board);
+    cout << "\n\nPlay again? (y/n): ";
+    if (!(cin >> answer) || answer == 'Y' || answer == 'y') {
+        playAgain = true;
+    } else {
+        playAgain = false;
+    }
 
+    return playAgain;
+}
+
+// WHOLE ROUND
+void playRound(int moves, char board[gridSize][gridSize]) {
+
+    // Variables
+    int player;
+    bool playing = true;
+    char playerSymbol;
+
+    // Code below contains everything for one round needed
     while (true) {
         player = 0;
 
@@ -330,8 +341,26 @@ int main() {
     }
 
     // Ask for another round
-    cout << "\n\nPlay again? (y/n): ";
-    cin >> playAgain;
+    if (askToPlayAgain() == true) {
+        moves = 0; // Reset moves
+        createInitialBoard(board); // Reset board
+        playRound(moves, board);
+    }
+}
+
+// MAIN
+int main() {
+    SetConsoleOutputCP(65001); // For that sick-ass grid in console
+
+    // Board & game info
+    char board[gridSize][gridSize];
+    int moves = 0;
+
+    // Create and print initial board (+ send info about the board)
+    createInitialBoard(board);
+
+    // Play round
+    playRound(moves, board);
 
     return 0;
 }
