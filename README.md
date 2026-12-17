@@ -2,32 +2,51 @@
 
 Repository with my practice projects while learning C++.
 
-## Projects
-
-### *01_GuessTheNumber*
-
-Easy console game where you have to guess a number and the game tells you higher/lower. 
-
-**How to Build & Run (Windows):**
+**How to Build & Run any of following projects (Windows):**
 
 ```bash
 git clone https://github.com/Lukasnik/cpp-practice.git
 ```
 
 ```bash
-cd cpp-practice/01_GuessTheNumber
+cd cpp-practice/<name-of-the-project-folder>
 ```
 
 ```bash 
-g++ guessTheNumber.cpp -o guessTheNumber
+g++ <main-file-name>.cpp -o <new-file-name>
 ```
 
 ```bash
-./guessTheNumber.exe
+./<new-file-name>.exe
 ```
+
+For example:
+1. ```git clone https://github.com/Lukasnik/cpp-practice.git```
+
+2. ```cd cpp-practice/02_TicTacToe```
+
+3. ```g++ main.cpp -o main```
+
+4. ```./main.exe```
+
+## Projects
+
+### *01_GuessTheNumber*
+
+Easy console game where you have to guess a number and the game tells you higher/lower. 
 
 **To-Do List:**
 - [x] ~~Add round timer~~
 - [x] ~~Add next round option~~
 - [x] ~~Translate in-game text into english~~
 - [x] ~~Make terminal window prettier (colors, frames, etc.)~~
+
+---
+
+### *02_TicTacToe*
+
+Everyone knows what this game is about.
+
+**To-Do List:**
+- [x] ~~Add next round option~~
+- [x] ~~Make good looking CLI-like terminal~~

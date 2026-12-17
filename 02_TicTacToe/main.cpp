@@ -8,6 +8,7 @@ using namespace std;
 constexpr int gridSize = 3;
 
 // Terminal window
+const string WINDOW_NAME = "\033]0;TicTacToe\007"; // Changes the name of terminal window
 const string CLEAR = "\033[2J\033[3J\033[H";
 const string RESET = "\033[0m";
 const string INVERT = "\033[7m";
@@ -300,7 +301,7 @@ bool checkWinState(char board[gridSize][gridSize], int player) {
 void checkTieState(int moves, bool& playing) {
     // Check moves for tie
     if (moves >= 9) {
-        cout << "\nIt's a tie!";
+        cout << DIM << "\n├ " << RESET << "It's a tie!";
         playing = false;
     }
 }
@@ -321,9 +322,9 @@ void makeMove(int player, char playerSymbol, int& moves, char board[gridSize][gr
     bool win = true;
     if (gameState == win) {
         if (playerSymbol == 'X') {
-            symbol = symbol = cX + "X" + RESET;
+            symbol = cX + "X" + RESET;
         } else {
-            symbol = symbol = cO + "O" + RESET;
+            symbol = cO + "O" + RESET;
         }
 
         cout << DIM << "\n├ " << RESET << "Player " << symbol << " won!";
@@ -399,6 +400,7 @@ void playRound(int moves, char board[gridSize][gridSize]) {
 // MAIN
 int main() {
     SetConsoleOutputCP(65001); // For that sick-ass grid in console
+    cout << WINDOW_NAME;
 
     // Board & game info
     char board[gridSize][gridSize];
