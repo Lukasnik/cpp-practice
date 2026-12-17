@@ -2,7 +2,7 @@
 
 Repository with my practice projects while learning C++.
 
-**How to Build & Run any of following projects (Windows):**
+**How to Build & Run any of my projects (Windows):**
 
 ```bash
 git clone https://github.com/Lukasnik/cpp-practice.git
