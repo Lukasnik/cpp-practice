@@ -33,7 +33,11 @@ For example:
 
 ### *01_GuessTheNumber*
 
-Easy console game where you have to guess a number and the game tells you higher/lower. 
+Easy console game where you have to guess a number and the game tells you higher/lower.
+
+<p align="center">
+    <img src="01_GuessTheNumber\images\preview1.jpg" width="45%" alt="TicTacToe1"/>
+</p>
 
 **To-Do List:**
 - [x] ~~Add round timer~~
@@ -48,10 +52,11 @@ Easy console game where you have to guess a number and the game tells you higher
 Everyone knows what this game is about.
 
 <p align="center">
-    <img src="02_TicTacToe\images\in-game-image1.jpg" width="45%" alt="TicTacToe1" />
-    <img src="02_TicTacToe\images\in-game-image1.jpg" width="45%" alt="TicTacToe2" />
+    <img src="02_TicTacToe\images\in-game-image1.jpg" width="51.2%" alt="TicTacToe1"/>
+    <img src="02_TicTacToe\images\in-game-image2.jpg" width="45%" alt="TicTacToe2"/>
 </p>
 
 **To-Do List:**
 - [x] ~~Add next round option~~
 - [x] ~~Make good looking CLI-like terminal~~
+- [ ] Maybe add 1vBot mode later
