@@ -47,6 +47,11 @@ Easy console game where you have to guess a number and the game tells you higher
 
 Everyone knows what this game is about.
 
+<p align="center">
+    <img src="02_TicTacToe\images\in-game-image1.jpg" width="45%" alt="TicTacToe1" />
+    <img src="02_TicTacToe\images\in-game-image1.jpg" width="45%" alt="TicTacToe2" />
+</p>
+
 **To-Do List:**
 - [x] ~~Add next round option~~
 - [x] ~~Make good looking CLI-like terminal~~
