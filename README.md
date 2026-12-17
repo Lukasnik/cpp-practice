@@ -6,8 +6,17 @@ Repository with my practice projects while learning C++.
 
 ```bash
 git clone https://github.com/Lukasnik/cpp-practice.git
+```
+
+```bash
 cd cpp-practice/<name-of-the-project-folder>
+```
+
+```bash
 g++ <main-file-name>.cpp -o <new-file-name>
+```
+
+```bash
 ./<new-file-name>.exe
 ```
 
