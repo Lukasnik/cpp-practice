@@ -10,6 +10,7 @@ constexpr int gridSize = 3;
 // Terminal window
 const string CLEAR = "\033[2J\033[3J\033[H";
 const string RESET = "\033[0m";
+const string INVERT = "\033[7m";
 const string DIM = "\033[90m";
 const string cX = "\033[92m";
 const string cO = "\033[91m";
@@ -34,16 +35,30 @@ void createInitialBoard(char board[gridSize][gridSize]) {
         }
     }
 
-    // Print board
+    // Print frame
+    cout << DIM << "╭——— " << RESET << "TicTacToe" << DIM << " ———┬— " << RESET << "Mode" << DIM << " ——╮\n";
+    cout <<        "│                 │         │\n" << RESET;
+
+    // Print board and frame
     for (int row = 0; row < gridSize; row++) {
         for (int col = 0; col < gridSize; col++) {
             // Print grid columns
-            if (col == (gridSize - 1)) {
+            if (row == 0 && col == (gridSize - 1)) {
                 cout << DIM << board[row][col] << RESET;
+                cout << DIM << "    │   " << RESET << INVERT << "1v1" << RESET << "   " << DIM << "│" << RESET;
+
+                //cout << DIM << board[row][col] << RESET;
+                //cout << "    │         │";
             } else if (col == 0) {
-                cout << " ";
+                cout << DIM << "│    " << RESET;
                 cout << DIM << board[row][col] << RESET;
                 cout << " | ";
+            } else if (col == (gridSize - 1)) {
+                cout << DIM << board[row][col] << RESET;
+                cout << DIM << "    │         │" << RESET;
+
+                //cout << DIM << board[row][col] << RESET;
+                //cout << "    │  1v1    │";
             } else {
                 cout << DIM << board[row][col] << RESET;
                 cout << " | ";
@@ -53,29 +68,32 @@ void createInitialBoard(char board[gridSize][gridSize]) {
         if (row == (gridSize - 1)) {
             continue;
         } else {
-            cout << "\n---┼---┼---\n";
+            cout << DIM << "\n│" << RESET << "   ---┼---┼---   " << DIM << "│         │\n" << RESET;
         }
     }
-    cout << "\n";
+
+    // Print frame
+    cout << DIM << "\n│                 │         │";
+    cout <<        "\n╰—————————————————┴—————————╯\n" << RESET;
 }
 
 // ASK PLAYER FOR INPUT
 void askForInput(int player) {
 
     // Check who is playing now
-    string getInputText;
+    string symbol;
 
     if (player == 1) {
-        getInputText = "\nX: ";
+        symbol = cX + "X" + RESET;
     } else {
-        getInputText = "\nO: ";
+        symbol = cO + "O" + RESET;
     }
 
-    cout << getInputText;
+    cout << DIM << "\n├ " << RESET << symbol << "'s move: ";
 }
 
 // GET PLAYER'S INPUT
-char getPlayerInput(int player, char board[gridSize][gridSize]) {
+char getPlayerInput(int player, char board[gridSize][gridSize], int moves) {
 
     char playerInput;
 
@@ -133,34 +151,53 @@ void printUpdatedBoard(char board[gridSize][gridSize]) {
 
     cout << CLEAR;
 
+    // Print frame
+    cout << DIM << "╭——— " << RESET << "TicTacToe" << DIM << " ———┬— " << RESET << "Mode" << DIM << " ——╮\n";
+    cout <<        "│                 │         │\n" << RESET;
+
     // Only prints the updated board, nothing else
     for (int row = 0; row < gridSize; row++) {
         for (int col = 0; col < gridSize; col++) {
 
             // Print grid columns
-            if (col == (gridSize - 1)) {
+            if (row == 0 && col == (gridSize - 1)) {
                 // Print correct color
                 if (board[row][col] == 'X') {
                     cout << cX << board[row][col] << RESET;
+                    cout << DIM << "    │   " << RESET << INVERT << "1v1" << RESET << DIM << "   │" << RESET;
                 } else if (board[row][col] == 'O') {
                     cout << cO << board[row][col] << RESET;
+                    cout << DIM << "    │   " << RESET << INVERT << "1v1" << RESET << DIM << "   │" << RESET;
                 } else {
                     cout << DIM << board[row][col] << RESET;
+                    cout << DIM << "    │   " << RESET << INVERT << "1v1" << RESET << DIM << "   │" << RESET;
                 }
             } else if (col == 0) {
                 // Print correct color
                 if (board[row][col] == 'X') {
-                    cout << " ";
+                    cout << DIM << "│    " << RESET;
                     cout << cX << board[row][col] << RESET;
                     cout << " | ";
                 } else if (board[row][col] == 'O') {
-                    cout << " ";
+                    cout << DIM << "│    " << RESET;
                     cout << cO << board[row][col] << RESET;
                     cout << " | ";
                 } else {
-                    cout << " ";
+                    cout << DIM << "│    " << RESET;
                     cout << DIM << board[row][col] << RESET;
                     cout << " | ";
+                }
+            } else if (col == (gridSize - 1)) {
+                // Print correct color
+                if (board[row][col] == 'X') {
+                    cout << cX << board[row][col] << RESET;
+                    cout << DIM << "    │         │" << RESET;
+                } else if (board[row][col] == 'O') {
+                    cout << cO << board[row][col] << RESET;
+                    cout << DIM << "    │         │" << RESET;
+                } else {
+                    cout << DIM << board[row][col] << RESET;
+                    cout << DIM << "    │         │" << RESET;
                 }
             } else {
                 // Print correct color
@@ -181,10 +218,13 @@ void printUpdatedBoard(char board[gridSize][gridSize]) {
         if (row == (gridSize - 1)) {
             continue;
         } else {
-            cout << "\n---┼---┼---\n";
+            cout << DIM << "\n│" << RESET << "   ---┼---┼---   " << DIM << "│         │\n" << RESET;
         }
     }
-    cout << "\n";
+
+    // Print frame
+    cout << DIM << "\n│                 │         │";
+    cout <<        "\n╰—————————————————┴—————————╯\n" << RESET;
 }
 
 // CHECK IF PLAYER WON
@@ -269,17 +309,24 @@ void checkTieState(int moves, bool& playing) {
 void makeMove(int player, char playerSymbol, int& moves, char board[gridSize][gridSize], bool& playing) {
     
     askForInput(player); // Ask player for input
-    char playerInput = getPlayerInput(player, board); // Get input from player
+    char playerInput = getPlayerInput(player, board, moves); // Get input from player
     moves++;
 
     updateBoard(playerInput, board, player); // Update the board
     printUpdatedBoard(board);
 
     bool gameState = checkWinState(board, player); // Check if player won or if the game should continue
+    string symbol;
 
     bool win = true;
     if (gameState == win) {
-        cout << "\nPlayer '" << playerSymbol << "' won!";
+        if (playerSymbol == 'X') {
+            symbol = symbol = cX + "X" + RESET;
+        } else {
+            symbol = symbol = cO + "O" + RESET;
+        }
+
+        cout << DIM << "\n├ " << RESET << "Player " << symbol << " won!";
         playing = false;
     }
 }
@@ -289,7 +336,8 @@ bool askToPlayAgain() {
     char answer;
     bool playAgain;
 
-    cout << "\n\nPlay again? (y/n): ";
+    cout << DIM << "\n│";
+    cout << "\n└ " << RESET << "Play again? (y/n): ";
     if (!(cin >> answer) || answer == 'Y' || answer == 'y') {
         playAgain = true;
     } else {
@@ -307,7 +355,7 @@ void playRound(int moves, char board[gridSize][gridSize]) {
     bool playing = true;
     char playerSymbol;
 
-    // Code below contains everything for one round needed
+    // Code below contains everything needed for one round
     while (true) {
         player = 0;
 
