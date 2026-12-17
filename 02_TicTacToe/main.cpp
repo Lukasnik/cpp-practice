@@ -134,18 +134,47 @@ void printUpdatedBoard(char board[gridSize][gridSize]) {
     // Only prints the updated board, nothing else
     for (int row = 0; row < gridSize; row++) {
         for (int col = 0; col < gridSize; col++) {
+
             // Print grid columns
             if (col == (gridSize - 1)) {
-                cout << DIM << board[row][col] << RESET;
+                // Print correct color
+                if (board[row][col] == 'X') {
+                    cout << cX << board[row][col] << RESET;
+                } else if (board[row][col] == 'O') {
+                    cout << cO << board[row][col] << RESET;
+                } else {
+                    cout << DIM << board[row][col] << RESET;
+                }
             } else if (col == 0) {
-                cout << " ";
-                cout << DIM << board[row][col] << RESET;
-                cout << " | ";
+                // Print correct color
+                if (board[row][col] == 'X') {
+                    cout << " ";
+                    cout << cX << board[row][col] << RESET;
+                    cout << " | ";
+                } else if (board[row][col] == 'O') {
+                    cout << " ";
+                    cout << cO << board[row][col] << RESET;
+                    cout << " | ";
+                } else {
+                    cout << " ";
+                    cout << DIM << board[row][col] << RESET;
+                    cout << " | ";
+                }
             } else {
-                cout << DIM << board[row][col] << RESET;
-                cout << " | ";
+                // Print correct color
+                if (board[row][col] == 'X') {
+                    cout << cX << board[row][col] << RESET;
+                    cout << " | ";
+                } else if (board[row][col] == 'O') {
+                    cout << cO << board[row][col] << RESET;
+                    cout << " | ";
+                } else {
+                    cout << DIM << board[row][col] << RESET;
+                    cout << " | ";
+                }
             }
         }
+
         // Print grid rows
         if (row == (gridSize - 1)) {
             continue;
@@ -263,6 +292,7 @@ int main() {
     int moves = 0;
     char playerSymbol;
     bool playing = true;
+    bool playAgain;
 
     // Create and print initial board (+ send info about the board)
     createInitialBoard(board);
@@ -299,7 +329,9 @@ int main() {
         }
     }
 
-    // After the game ended
-    cout << "\n\nTHE GAME HAS ENDED.";
+    // Ask for another round
+    cout << "\n\nPlay again? (y/n): ";
+    cin >> playAgain;
+
     return 0;
 }
