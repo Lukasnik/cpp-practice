@@ -27,7 +27,7 @@ For example:
 Easy console game where you have to guess a number and the game tells you higher/lower.
 
 <p align="center">
-    <img src="01_GuessTheNumber\images\preview1.jpg" width="45%" alt="TicTacToe1"/>
+    <img src="01_GuessTheNumber\images\preview1.jpg" width="45%" alt="GuessTheNumber"/>
 </p>
 
 **To-Do List:**
@@ -43,7 +43,7 @@ Easy console game where you have to guess a number and the game tells you higher
 Everyone knows what this game is about.
 
 <p align="center">
-    <img src="02_TicTacToe\images\in-game-image1.jpg" width="51.2%" alt="TicTacToe1"/>
+    <img src="02_TicTacToe\images\in-game-image1.jpg" width="45%" alt="TicTacToe1"/>
     <img src="02_TicTacToe\images\in-game-image2.jpg" width="45%" alt="TicTacToe2"/>
 </p>
 
