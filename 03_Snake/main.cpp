@@ -2,73 +2,49 @@
 #include <vector>
 #include "raylib.h"
 
-// GENERATE AND DRAW APPLE AT RANDOM x, y COORDS
-void generateApple(int mapX, int mapY, int& appleX, int& appleY) {
+// CREATE FIRST APPLE
+void appleStartingPosition(int mapX, int& appleX, int& appleY) {
+
+    int startingPos = 89;
+
+    appleX = (startingPos) % mapX;
+    appleY = (startingPos) / mapX;
+}
+
+// GENERATE APPLE AT RANDOM x, y COORDS
+void generateApple(int mapX, int mapY, int& appleX, int& appleY, std::vector<int> bodyParts) {
 
     // Map info
-    int minValue = 1;
-    int maxValue = (mapX * mapY);
+    int minValue = 0;
+    int maxValue = (mapX * mapY) - 1;
 
-    // Generate new apple
     int applePlace = GetRandomValue(minValue, maxValue);
-    appleX = (applePlace - 1) % mapX;
-    appleY = (applePlace - 1) / mapX;
-}
-
-// GENERATE RANDOM SNAKE STARTING POSITION
-void generateSnakeStartingPosition(int mapX, int mapY, int& snakeX, int& snakeY, int& snakePlace) {
-
-    // Map info
-    int minValue = 1;
-    int maxValue = (mapX * mapY);
 
     // Generate new apple
-    snakePlace = GetRandomValue(minValue, maxValue);
+    for (int position : bodyParts) {
+        if (position == applePlace) {applePlace = GetRandomValue(minValue, maxValue);}
+    }
 
-    snakeX = (snakePlace - 1) % mapX;
-    snakeY = (snakePlace - 1) / mapX;
+    appleX = (applePlace) % mapX;
+    appleY = (applePlace) / mapX;
 }
 
-// CHECK WHAT KEY IS PLAYER PRESSING
-void checkKeyInputs(char& lastPressedKey, int& snakeX, int& snakeY, int mapX, std::vector<int>& bodyParts, int maxParts) {
+// GENERATE SNAKE STARTING POSITION
+void snakeStartingPosition(int mapX, int& snakeX, int& snakeY) {
 
-    // Log snake's head index
-    int headPosition = 0;
+    int startingPos = 84;
+
+    snakeX = (startingPos) % mapX;
+    snakeY = (startingPos) / mapX;
+}
+
+// CHECK LAST PRESSED KEY
+void checkKeyInputs(char& lastPressedKey) {
     
-    // KEY INPUTS
-    if (IsKeyPressed(KEY_W)) {          // W
-        snakeY--; 
-
-        bodyParts.pop_back();
-        headPosition = (snakeY * mapX + snakeX);
-        bodyParts.insert(bodyParts.begin(), headPosition);
-        
-        lastPressedKey = 'W';
-    } else if (IsKeyPressed(KEY_A)) {   // A
-        snakeX--;
-
-        bodyParts.pop_back();
-        headPosition = (snakeY * mapX + snakeX);
-        bodyParts.insert(bodyParts.begin(), headPosition);
-
-        lastPressedKey = 'A';
-    } else if (IsKeyPressed(KEY_S)) {   // S
-        snakeY++;
-
-        bodyParts.pop_back();
-        headPosition = (snakeY * mapX + snakeX);
-        bodyParts.insert(bodyParts.begin(), headPosition);
-
-        lastPressedKey = 'S';
-    } else if (IsKeyPressed(KEY_D)) {   // D
-        snakeX++;
-
-        bodyParts.pop_back();
-        headPosition = (snakeY * mapX + snakeX);
-        bodyParts.insert(bodyParts.begin(), headPosition);
-
-        lastPressedKey = 'D';
-    }
+    if (IsKeyPressed(KEY_W)) {lastPressedKey = 'W';} 
+    else if (IsKeyPressed(KEY_A)) {lastPressedKey = 'A';} 
+    else if (IsKeyPressed(KEY_S)) {lastPressedKey = 'S';} 
+    else if (IsKeyPressed(KEY_D)) {lastPressedKey = 'D';}
 }
 
 // MAIN GAME LOOP
@@ -85,60 +61,93 @@ int main() {
     SetTargetFPS(FPS);
 
     // 2D Map
-    const int mapX = 16;
-    const int mapY = 12;
+    const int mapX = screenWidth / 50;
+    const int mapY = screenHeight / 50;
+    bool gameOver = false;
+
+    // Logic
+    char lastPressedKey = ' ';
+    double lastMoved = 0;
+    bool ateApple = false;
+    bool gameOverOff = false;
+    double sincePartRemoved = 0;
 
     // Snake
     const int snakeWidth = 50;
     const int snakeHeight = 50;
     int snakeX = 0;
     int snakeY = 0;
-    char lastPressedKey;
-    double lastMoved = 0;
-    int maxParts = 0;
-    int snakePlace;
-    std::vector<int> bodyParts = {0};
-    generateSnakeStartingPosition(mapX, mapY, snakeX, snakeY, snakePlace);
+    snakeStartingPosition(mapX, snakeX, snakeY);
     Rectangle snakeHead = {(float)(snakeX*snakeWidth), (float)(snakeY*snakeWidth), snakeWidth, snakeHeight};
-    bodyParts[0] = snakePlace;
+
+    // Snake body
+    Rectangle snakeBody;
+    std::vector<int> bodyParts = {0, 0};
+    bodyParts[0] = (snakeY*mapX+snakeX) - 1;
+    bodyParts[1] = (snakeY*mapX+snakeX) - 2;
 
     // Apple
     int appleX;
     int appleY;
-    generateApple(mapX, mapY, appleX, appleY); // Generate first apple
     const int appleWidth = 50;
     const int appleHeight = 50;
+    appleStartingPosition(mapX, appleX, appleY);
     Rectangle apple = {(float)(appleX*appleWidth), (float)(appleY*appleWidth), appleWidth, appleHeight};
 
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose() && gameOverOff == false) {
 
-        // Check what KEY is player pressing
-        checkKeyInputs(lastPressedKey, snakeX, snakeY, mapX, bodyParts, maxParts);
+        // Get last pressed key
+        checkKeyInputs(lastPressedKey);
 
-        // Snake moving on it's own
-        if ((GetTime() - lastMoved) >= 1) {
-            lastMoved = GetTime();
-
-                std::cout << "\nSNAKE BODY (" << bodyParts.size() << ")\n";
-
-                for (int i : bodyParts) {
-                    std::cout << i << std::endl;
-                }
+        // If snake goes off the map
+        if (snakeX < 0 || snakeX >= mapX || snakeY < 0 || snakeY >= mapY) {
+            gameOver = true;
         }
 
-        snakeHead = { (float)(snakeX*snakeWidth), (float)(snakeY*snakeWidth), snakeWidth, snakeHeight };
+        // Make snake move on it's own
+        if ((GetTime() - lastMoved) >= 0.2) {
+            lastMoved = GetTime();
 
-        // Check if snake ate apple
+            if (!gameOver) {
+                // If player pressed any key
+                if (lastPressedKey == 'W' || lastPressedKey == 'A' || lastPressedKey == 'S' || lastPressedKey == 'D') {
+                    
+                    // Save old head position
+                    int oldHeadPosition = snakeY * mapX + snakeX;
+                    bodyParts.insert(bodyParts.begin(), oldHeadPosition);
+
+                    // If no apple was eaten, remove last body part - otherwise let it be
+                    if (!ateApple) {
+                        bodyParts.pop_back();
+                    } else {
+                        ateApple = false;
+                    }
+
+                    // Get direction
+                    if (lastPressedKey == 'W') {snakeY--;}
+                    else if (lastPressedKey == 'A') {snakeX--;} 
+                    else if (lastPressedKey == 'S') {snakeY++;} 
+                    else if (lastPressedKey == 'D') {snakeX++;}
+
+                    // Log head position and position of every body part
+                    std::cout << "\n\nHEAD: " << oldHeadPosition - 1;
+                    std::cout <<   "\nBODY: ";
+
+                    for (int i : bodyParts) {std::cout << i << ", ";}
+                }   
+            }
+        }
+
+        // Update snake position
+        snakeHead = {(float)(snakeX*snakeWidth), (float)(snakeY*snakeWidth), snakeWidth, snakeHeight};
+
+        // Check collision between 'snakeHead' and 'apple'
         if (CheckCollisionRecs(snakeHead, apple)) {
-
-            maxParts++;
-
-            int headPosition = snakeY*mapX+snakeX;
-            bodyParts.insert(bodyParts.begin(), headPosition);
+            ateApple = true;
 
             // Gen new apple
-            generateApple(mapX, mapY, appleX, appleY);
-            apple = { (float)(appleX*appleWidth), (float)(appleY*appleWidth), appleWidth, appleHeight };
+            generateApple(mapX, mapY, appleX, appleY, bodyParts);
+            apple = {(float)(appleX*appleWidth), (float)(appleY*appleWidth), appleWidth, appleHeight};
         }
 
         // ====================================== //
@@ -146,21 +155,55 @@ int main() {
         ClearBackground(BLACK);
         // -------------------------------------- //
 
-        // Body
-        int partX;
-        int partY;
+        if (!gameOver) {
+            // Snake
+            DrawRectangleRec(snakeHead, GREEN);
 
-        for (int part : bodyParts) {
-            partX = (part) % mapX;
-            partY = (part) / mapX;
-            DrawRectangle(partX*50, partY*50, 50, 50, DARKGREEN);
+            // Body
+            for (int i = 0; i < bodyParts.size(); i++) {
+
+                int part = bodyParts[i]; 
+
+                int partX = (part) % mapX;
+                int partY = (part) / mapX;
+
+                snakeBody = {(float)(partX*snakeWidth), (float)(partY*snakeWidth), snakeWidth, snakeWidth};
+                DrawRectangleRec(snakeBody, DARKGREEN);
+
+                // Check collision between 'snakeHead' and 'snakeBody'
+                if (CheckCollisionRecs(snakeHead, snakeBody)) {
+                    gameOver = true;
+                }
+            }
+
+            // Apple
+            DrawRectangleRec(apple, RED);
+        } else {
+            if (!bodyParts.empty() && GetTime() - sincePartRemoved >= 0.075) {
+                sincePartRemoved = GetTime();
+                bodyParts.pop_back();
+            }
+
+                // Body
+                for (int i = 0; i < bodyParts.size(); i++) {
+
+                    int part = bodyParts[i]; 
+
+                    int partX = (part) % mapX;
+                    int partY = (part) / mapX;
+
+                    snakeBody = {(float)(partX*snakeWidth), (float)(partY*snakeWidth), snakeWidth, snakeWidth};
+                    DrawRectangleRec(snakeBody, DARKGREEN);
+                }
+
+                // Snake
+                DrawRectangleRec(snakeHead, GREEN);
+
+                if (bodyParts.empty()) {
+                    gameOverOff = true;
+                }
+            
         }
-
-        // Snake
-        DrawRectangleRec(snakeHead, GREEN);
-
-        // Apple
-        DrawRectangleRec(apple, RED);
 
         // -------------------------------------- //
         EndDrawing();
