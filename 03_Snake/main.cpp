@@ -20,14 +20,14 @@ void generateApple(int mapX, int mapY, int& appleX, int& appleY) {
 }
 
 // GENERATE RANDOM SNAKE STARTING POSITION
-void generateSnakeStartingPosition(int mapX, int mapY, int& snakeX, int& snakeY) {
+void generateSnakeStartingPosition(int mapX, int mapY, int& snakeX, int& snakeY, int& snakePlace) {
 
     // Map info
     int minValue = 1;
     int maxValue = (mapX * mapY);
 
     // Generate new apple
-    int snakePlace = GetRandomValue(minValue, maxValue);
+    snakePlace = GetRandomValue(minValue, maxValue);
 
     snakeX = (snakePlace - 1) % mapX;
     snakeY = (snakePlace - 1) / mapX;
@@ -44,6 +44,7 @@ void checkKeyInputs(char& lastPressedKey, int& snakeX, int& snakeY, int mapX, st
         //std::cout << "W\n";
         snakeY--; 
 
+        bodyParts.pop_back();
         headPosition = (snakeY * mapX + snakeX);
         bodyParts.insert(bodyParts.begin(), headPosition);
         
@@ -53,6 +54,7 @@ void checkKeyInputs(char& lastPressedKey, int& snakeX, int& snakeY, int mapX, st
         //std::cout << "A\n";
         snakeX--;
 
+        bodyParts.pop_back();
         headPosition = (snakeY * mapX + snakeX);
         bodyParts.insert(bodyParts.begin(), headPosition);
 
@@ -62,6 +64,7 @@ void checkKeyInputs(char& lastPressedKey, int& snakeX, int& snakeY, int mapX, st
         //std::cout << "S\n";
         snakeY++;
 
+        bodyParts.pop_back();
         headPosition = (snakeY * mapX + snakeX);
         bodyParts.insert(bodyParts.begin(), headPosition);
 
@@ -71,6 +74,7 @@ void checkKeyInputs(char& lastPressedKey, int& snakeX, int& snakeY, int mapX, st
         //std::cout << "D\n";
         snakeX++;
 
+        bodyParts.pop_back();
         headPosition = (snakeY * mapX + snakeX);
         bodyParts.insert(bodyParts.begin(), headPosition);
 
@@ -104,9 +108,11 @@ int main() {
     char lastPressedKey;
     double lastMoved = 0;
     int maxParts = 0;
-    std::vector<int> bodyParts;
-    generateSnakeStartingPosition(mapX, mapY, snakeX, snakeY);
+    int snakePlace;
+    std::vector<int> bodyParts = {0};
+    generateSnakeStartingPosition(mapX, mapY, snakeX, snakeY, snakePlace);
     Rectangle snakeHead = {(float)(snakeX*snakeWidth), (float)(snakeY*snakeWidth), snakeWidth, snakeHeight};
+    bodyParts[0] = snakePlace;
 
     // Apple
     int appleX;
@@ -138,6 +144,9 @@ int main() {
         if (CheckCollisionRecs(snakeHead, apple)) {
 
             maxParts++;
+
+            int headPosition = snakeY*mapX+snakeX;
+            bodyParts.insert(bodyParts.begin(), headPosition);
 
             // Gen new apple
             generateApple(mapX, mapY, appleX, appleY);
