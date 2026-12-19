@@ -1,7 +1,3 @@
-/*
-    ./build.bat
-*/
-
 #include <iostream>
 #include <vector>
 #include "raylib.h"
@@ -41,44 +37,36 @@ void checkKeyInputs(char& lastPressedKey, int& snakeX, int& snakeY, int mapX, st
     
     // KEY INPUTS
     if (IsKeyPressed(KEY_W)) {          // W
-        //std::cout << "W\n";
         snakeY--; 
 
         bodyParts.pop_back();
         headPosition = (snakeY * mapX + snakeX);
         bodyParts.insert(bodyParts.begin(), headPosition);
         
-        //bodyParts[0] = headPosition;
         lastPressedKey = 'W';
     } else if (IsKeyPressed(KEY_A)) {   // A
-        //std::cout << "A\n";
         snakeX--;
 
         bodyParts.pop_back();
         headPosition = (snakeY * mapX + snakeX);
         bodyParts.insert(bodyParts.begin(), headPosition);
 
-        // bodyParts[0] = headPosition;
         lastPressedKey = 'A';
     } else if (IsKeyPressed(KEY_S)) {   // S
-        //std::cout << "S\n";
         snakeY++;
 
         bodyParts.pop_back();
         headPosition = (snakeY * mapX + snakeX);
         bodyParts.insert(bodyParts.begin(), headPosition);
 
-        // bodyParts[0] = headPosition;
         lastPressedKey = 'S';
     } else if (IsKeyPressed(KEY_D)) {   // D
-        //std::cout << "D\n";
         snakeX++;
 
         bodyParts.pop_back();
         headPosition = (snakeY * mapX + snakeX);
         bodyParts.insert(bodyParts.begin(), headPosition);
 
-        // bodyParts[0] = headPosition;
         lastPressedKey = 'D';
     }
 }

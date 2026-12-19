@@ -60,3 +60,16 @@ Everyone knows what this game is about.
 - [x] ~~Add next round option~~
 - [x] ~~Make good looking CLI-like terminal~~
 - [ ] Maybe add 1vBot mode later
+
+---
+
+### *03_Snake*
+
+Everyone knows the game.
+
+**To-Do List:**
+- [ ] Make it actually playable (MVP)
+- [ ] Add score
+- [ ] Add 'play again' option
+- [ ] Make some nice design
+- [ ] Game done
