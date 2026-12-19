@@ -47,6 +47,70 @@ void checkKeyInputs(char& lastPressedKey) {
     else if (IsKeyPressed(KEY_D)) {lastPressedKey = 'D';}
 }
 
+// PRINT 'GAME OVER'
+void gameOverSequence(int screenWidth, int screenHeight) {
+    // 'GAME OVER' text
+    const char* gameOverText = "GAME OVER";
+    const int fontSize = 50;
+
+    int textWidth = MeasureText(gameOverText, fontSize);
+    int textPosX = (screenWidth - textWidth) / 2;
+    int textPosY = (screenHeight - fontSize) / 2;
+
+    DrawText(gameOverText, textPosX, textPosY, fontSize, RED);
+}
+
+// DRAW SCENE WHILE ALIVE
+void drawPlayingScene(Rectangle& snakeHead, Rectangle& apple, Rectangle& snakeBody, std::vector<int>& bodyParts, int mapX, int snakeWidth, bool& gameOver) {
+    // Snake head
+    DrawRectangleRec(snakeHead, GREEN);
+
+    // Body
+    for (int i = 0; i < bodyParts.size(); i++) {
+
+        int part = bodyParts[i]; 
+
+        int partX = (part) % mapX;
+        int partY = (part) / mapX;
+
+        snakeBody = {(float)(partX*snakeWidth), (float)(partY*snakeWidth), (float)snakeWidth, (float)snakeWidth};
+        DrawRectangleRec(snakeBody, GREEN);
+
+        // Check collision between 'snakeHead' and 'snakeBody'
+        if (CheckCollisionRecs(snakeHead, snakeBody)) {
+            gameOver = true;
+        }
+    }
+
+    // Apple
+    DrawRectangleRec(apple, RED);
+}
+
+// DRAW AFTER DYING SCENE
+void drawDeadScene(int screenWidth, int screenHeight, std::vector<int>& bodyParts, double& sincePartRemoved, int snakeWidth, int mapX, Rectangle& snakeBody) {
+    if (!bodyParts.empty() && GetTime() - sincePartRemoved >= 0.05) {
+        sincePartRemoved = GetTime();
+        bodyParts.pop_back();
+    }
+
+    // Body
+    for (int i = 0; i < bodyParts.size(); i++) {
+
+        int part = bodyParts[i]; 
+
+        int partX = (part) % mapX;
+        int partY = (part) / mapX;
+
+        snakeBody = {(float)(partX*snakeWidth), (float)(partY*snakeWidth), (float)snakeWidth, (float)snakeWidth};
+        DrawRectangleRec(snakeBody, GREEN);
+    }
+
+    // Display 'GAME OVER'
+    if (bodyParts.empty()) {
+        gameOverSequence(screenWidth, screenHeight);
+    }
+}
+
 // MAIN GAME LOOP
 int main() {
 
@@ -94,7 +158,7 @@ int main() {
     appleStartingPosition(mapX, appleX, appleY);
     Rectangle apple = {(float)(appleX*appleWidth), (float)(appleY*appleWidth), appleWidth, appleHeight};
 
-    while (!WindowShouldClose() && gameOverOff == false) {
+    while (!WindowShouldClose()) {
 
         // Get last pressed key
         checkKeyInputs(lastPressedKey);
@@ -156,53 +220,9 @@ int main() {
         // -------------------------------------- //
 
         if (!gameOver) {
-            // Snake
-            DrawRectangleRec(snakeHead, GREEN);
-
-            // Body
-            for (int i = 0; i < bodyParts.size(); i++) {
-
-                int part = bodyParts[i]; 
-
-                int partX = (part) % mapX;
-                int partY = (part) / mapX;
-
-                snakeBody = {(float)(partX*snakeWidth), (float)(partY*snakeWidth), snakeWidth, snakeWidth};
-                DrawRectangleRec(snakeBody, DARKGREEN);
-
-                // Check collision between 'snakeHead' and 'snakeBody'
-                if (CheckCollisionRecs(snakeHead, snakeBody)) {
-                    gameOver = true;
-                }
-            }
-
-            // Apple
-            DrawRectangleRec(apple, RED);
-        } else {
-            if (!bodyParts.empty() && GetTime() - sincePartRemoved >= 0.075) {
-                sincePartRemoved = GetTime();
-                bodyParts.pop_back();
-            }
-
-                // Body
-                for (int i = 0; i < bodyParts.size(); i++) {
-
-                    int part = bodyParts[i]; 
-
-                    int partX = (part) % mapX;
-                    int partY = (part) / mapX;
-
-                    snakeBody = {(float)(partX*snakeWidth), (float)(partY*snakeWidth), snakeWidth, snakeWidth};
-                    DrawRectangleRec(snakeBody, DARKGREEN);
-                }
-
-                // Snake
-                DrawRectangleRec(snakeHead, GREEN);
-
-                if (bodyParts.empty()) {
-                    gameOverOff = true;
-                }
-            
+            drawPlayingScene(snakeHead, apple, snakeBody, bodyParts, mapX, snakeWidth, gameOver);
+        } else { 
+            drawDeadScene(screenWidth, screenHeight, bodyParts, sincePartRemoved, snakeWidth, mapX, snakeBody);
         }
 
         // -------------------------------------- //
