@@ -68,7 +68,7 @@ Everyone knows what this game is about.
 Everyone knows the game.
 
 <p align="center">
-  <img src="03_Snake\media\preview.gif" width="350" alt="Snake preview">
+  <img src="03_Snake\media\preview.gif" width="400" alt="Snake preview">
 </p>
 
 **To-Do List:**
