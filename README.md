@@ -72,6 +72,6 @@ Everyone knows the game.
 </p>
 
 **To-Do List:**
-- [x] Make it actually playable (MVP)
-- [x] Add score
-- [x] Add 'play again' option
+- [x] ~~Make it actually playable (MVP)~~
+- [x] ~~Add score~~
+- [x] ~~Add 'play again' option~~
