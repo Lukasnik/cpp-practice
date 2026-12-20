@@ -67,9 +67,11 @@ Everyone knows what this game is about.
 
 Everyone knows the game.
 
+<p align="center">
+  <img src="03_Snake\media\preview.gif" width="350" alt="Snake preview">
+</p>
+
 **To-Do List:**
-- [ ] Make it actually playable (MVP)
-- [ ] Add score
-- [ ] Add 'play again' option
-- [ ] Make some nice design
-- [ ] Game done
+- [x] Make it actually playable (MVP)
+- [x] Add score
+- [x] Add 'play again' option

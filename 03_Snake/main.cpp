@@ -55,21 +55,51 @@ void checkKeyInputs(char& lastPressedKey) {
 }
 
 // PRINT 'GAME OVER'
-void gameOverSequence(int screenWidth, int screenHeight, int score) {
+void gameOverSequence(int screenWidth, int screenHeight, int score, bool& playAgain) {
     // 'GAME OVER' text
     const char* gameOverText = "GAME OVER";
-    const int fontSize = 50;
+    const int gameOverFontSize = 50;
 
-    int textWidth = MeasureText(gameOverText, fontSize);
-    int scoreWidth = MeasureText(TextFormat("Score: %d", score), 25);
+    // 'Score %d' text
+    const char* scoreText = TextFormat("Score: %d", score);
+    const int scoreFontSize = 25;
+
+    // 'PLAY AGAIN' button
+    Rectangle playAgainButton = {(float)(300), (float)(450), 200, 50};
+    const char* playAgainText = "PLAY AGAIN";
+    const int playAgainFontSize = 27;
+    Color playAgainColor = {RED};
+
+    int textWidth = MeasureText(gameOverText, gameOverFontSize); // 'GAME OVER' measurements
+    int scoreWidth = MeasureText(TextFormat("Score: %d", score), scoreFontSize); // 'Score %d' measurements
 
     int textPosX = (screenWidth - textWidth) / 2;
-    int textPosY = (screenHeight - fontSize) * 1/3;
+    int textPosY = (screenHeight - gameOverFontSize) * 1/3;
     int scorePosX = (screenWidth - scoreWidth) / 2;
-    int scorePosY = (screenHeight - 25) * 3/5;
+    int scorePosY = (screenHeight - 25) * 2/4;
 
-    DrawText(gameOverText, textPosX, textPosY, fontSize, RED);
-    DrawText(TextFormat("Score: %d", score), scorePosX, scorePosY, 25, WHITE);
+    // GAME OVER
+    DrawText(gameOverText, textPosX, textPosY, gameOverFontSize, RED);
+
+    // SCORE
+    DrawText(scoreText, scorePosX, scorePosY, 25, WHITE);
+
+    // CHECK IF 'PLAY AGAIN' IS PRESSED OR BEING HOVERED OVER
+    Vector2 mousePosition = GetMousePosition();
+    bool hoveringPlayAgainButton = CheckCollisionPointRec(mousePosition, playAgainButton);
+
+    if (hoveringPlayAgainButton) {
+        playAgainColor = {GRAY};
+    }
+
+    if (hoveringPlayAgainButton && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+        playAgain = true;
+        std::cout << playAgain << std::endl;
+    }
+
+    // PLAY AGAIN
+    DrawRectangleRec(playAgainButton, playAgainColor);
+    DrawText(playAgainText, 318, 464, playAgainFontSize, WHITE);
 }
 
 // DRAW HEADER FOR SCORE
@@ -111,7 +141,7 @@ void drawPlayingScene(Rectangle& snakeHead, Rectangle& apple, Rectangle& snakeBo
 }
 
 // DRAW AFTER DYING SCENE
-void drawDeadScene(int screenWidth, int screenHeight, std::vector<int>& bodyParts, double& sincePartRemoved, int snakeWidth, int mapX, Rectangle& snakeBody, int score) {
+void drawDeadScene(int screenWidth, int screenHeight, std::vector<int>& bodyParts, double& sincePartRemoved, int snakeWidth, int mapX, Rectangle& snakeBody, int score, bool& playAgain) {
     if (!bodyParts.empty() && GetTime() - sincePartRemoved >= 0.05) {
         sincePartRemoved = GetTime();
         bodyParts.pop_back();
@@ -135,7 +165,7 @@ void drawDeadScene(int screenWidth, int screenHeight, std::vector<int>& bodyPart
     // Display 'GAME OVER'
     if (bodyParts.empty()) {
         ClearBackground(BLACK);
-        gameOverSequence(screenWidth, screenHeight, score);
+        gameOverSequence(screenWidth, screenHeight, score, playAgain);
     }
 }
 
@@ -194,6 +224,38 @@ void checkBorderCollisions(int snakeX, int snakeY, int mapX, int mapY, bool& gam
     }
 }
 
+// RESET GAME
+void reset(char& lastPressedKey, double& lastMoved, bool& ateApple, double& sincePartRemoved, int& score, bool& playAgain, int& snakeX, int& snakeY, int mapX, int snakeWidth, int snakeHeight, Rectangle& snakeHead, int& appleX, int& appleY, Rectangle& apple, std::vector<int>& bodyParts, bool& gameOver) {
+    
+    // Logic
+    lastPressedKey = ' ';
+    lastMoved = 0;
+    ateApple = false;
+    sincePartRemoved = 0;
+    score = 0;
+    playAgain = false;
+    gameOver = false;
+
+    // Snake
+    snakeX = 0;
+    snakeY = 0;
+    snakeStartingPosition(mapX, snakeX, snakeY);
+    snakeHead = {(float)(snakeX*snakeWidth), (float)(snakeY*snakeWidth), (float)snakeWidth, (float)snakeHeight};
+
+    // Snake body
+    bodyParts = {0, 0};
+    bodyParts[0] = (snakeY*mapX+snakeX) - 1;
+    bodyParts[1] = (snakeY*mapX+snakeX) - 2;
+
+    // Apple
+    appleX;
+    appleY;
+    const int appleWidth = 50;
+    const int appleHeight = 50;
+    appleStartingPosition(mapX, appleX, appleY);
+    apple = {(float)(appleX*appleWidth), (float)(appleY*appleWidth), appleWidth, appleHeight};
+}
+
 // MAIN GAME LOOP
 int main() {
 
@@ -218,6 +280,7 @@ int main() {
     bool ateApple = false;
     double sincePartRemoved = 0;
     int score = 0;
+    bool playAgain = false;
 
     // Snake
     const int snakeWidth = 50;
@@ -229,6 +292,7 @@ int main() {
 
     // Snake body
     Rectangle snakeBody;
+    std::vector<int> bodyLines;
     std::vector<int> bodyParts = {0, 0};
     bodyParts[0] = (snakeY*mapX+snakeX) - 1;
     bodyParts[1] = (snakeY*mapX+snakeX) - 2;
@@ -243,20 +307,12 @@ int main() {
 
     while (!WindowShouldClose()) {
 
-        // Get last pressed key
-        checkKeyInputs(lastPressedKey);
-
-        // If snake goes off the map
-        checkBorderCollisions(snakeX, snakeY, mapX, mapY, gameOver);
-
-        // Make snake move on it's own and generate his body
-        snakeMovementAndBody(lastMoved, gameOver, lastPressedKey, snakeX, snakeY, mapX, ateApple, bodyParts);
-
-        // Update snake position
-        snakeHead = {(float)(snakeX*snakeWidth), (float)(snakeY*snakeWidth), snakeWidth, snakeHeight};
-
-        // Check collision between 'snakeHead' and 'apple'
-        collisionHeadApple(snakeHead, apple, ateApple, mapX, mapY, appleX, appleY, bodyParts, appleWidth, appleHeight, score);
+        // PLAY ROUND
+        checkKeyInputs(lastPressedKey); // Get last pressed key
+        checkBorderCollisions(snakeX, snakeY, mapX, mapY, gameOver); // If snake goes off the map
+        snakeMovementAndBody(lastMoved, gameOver, lastPressedKey, snakeX, snakeY, mapX, ateApple, bodyParts); // Make snake move on it's own and generate his body
+        snakeHead = {(float)(snakeX*snakeWidth), (float)(snakeY*snakeWidth), snakeWidth, snakeHeight}; // Update snake position
+        collisionHeadApple(snakeHead, apple, ateApple, mapX, mapY, appleX, appleY, bodyParts, appleWidth, appleHeight, score); // Check collision between 'snakeHead' and 'apple'
 
         // ====================================== //
         BeginDrawing();
@@ -266,9 +322,13 @@ int main() {
         if (!gameOver) {
             drawPlayingScene(snakeHead, apple, snakeBody, bodyParts, mapX, snakeWidth, gameOver, score);
         } else { 
-            drawDeadScene(screenWidth, screenHeight, bodyParts, sincePartRemoved, snakeWidth, mapX, snakeBody, score);
-        }
+            drawDeadScene(screenWidth, screenHeight, bodyParts, sincePartRemoved, snakeWidth, mapX, snakeBody, score, playAgain);
 
+            if (playAgain == true) {
+                reset(lastPressedKey, lastMoved, ateApple, sincePartRemoved, score, playAgain, snakeX, snakeY, mapX, snakeWidth, snakeHeight, snakeHead, appleX, appleY, apple, bodyParts, gameOver);
+                drawPlayingScene(snakeHead, apple, snakeBody, bodyParts, mapX, snakeWidth, gameOver, score);
+            }
+        }
         // -------------------------------------- //
         EndDrawing();
     }
