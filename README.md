@@ -2,6 +2,8 @@
 
 Repository with my practice projects while learning C++.
 
+These games and programs aren't meant to be finished or polished — I build them purely to learn and practice C++.
+
 **How to Build & Run any of my projects (Windows):**
 
 ```bash
@@ -39,11 +41,12 @@ Easy console game where you have to guess a number and the game tells you higher
     <img src="01_GuessTheNumber\images\preview1.jpg" width="45%" alt="GuessTheNumber"/>
 </p>
 
-**To-Do List:**
-- [x] ~~Add round timer~~
-- [x] ~~Add next round option~~
-- [x] ~~Translate in-game text into english~~
-- [x] ~~Make terminal window prettier (colors, frames, etc.)~~
+**Learned:**
+- [x] If, else if, else
+- [x] Generating random numbers
+- [x] Basics of terminal output and input
+- [x] Basic game loop
+- [x] Functions
 
 ---
 
@@ -56,10 +59,10 @@ Everyone knows what this game is about.
     <img src="02_TicTacToe\images\in-game-image2.jpg" width="45%" alt="TicTacToe2"/>
 </p>
 
-**To-Do List:**
-- [x] ~~Add next round option~~
-- [x] ~~Make good looking CLI-like terminal~~
-- [ ] Maybe add 1vBot mode later
+**Learned:**
+- [x] 2D arrays and arrays generally
+- [x] Some TUI design
+- [x] More of while and for
 
 ---
 
@@ -71,7 +74,23 @@ Everyone knows the game.
   <img src="03_Snake\media\preview.gif" width="400" alt="Snake preview">
 </p>
 
-**To-Do List:**
-- [x] ~~Make it actually playable (MVP)~~
-- [x] ~~Add score~~
-- [x] ~~Add 'play again' option~~
+**Learned:**
+- [x] Basic Raylib structure
+- [x] Working with pixels and FPS
+- [x] Working with program that doesn't wait for inputs
+
+---
+
+### *04_Pong*
+
+Everyone knows Pong.
+
+<p align="center">
+  <img src="04_Pong\media\pong-preview.gif" width="400" alt="Snake preview">
+</p>
+
+**Learned:**
+- [x] STRUCTS
+- [x] Code finally looks much much cleaner
+- [x] Well organized and pretty code
+- [x] Functions don't require hundreds of args to work

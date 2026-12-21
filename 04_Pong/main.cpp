@@ -86,18 +86,19 @@ void DrawMiddleLine()
 void MoveBatUP(Bat &playerBat)
 {
     if (playerBat.y > 0) {playerBat.y-=3;}
-    std::cout << playerBat.y << "\n";
+    //std::cout << playerBat.y << "\n";
 }
 
 // F. MOVES BAT DOWN
 void MoveBatDOWN(Bat &playerBat)
 {
     if (playerBat.y < (WindowInfo::height - playerBat.height)) {playerBat.y+=3;}
-    std::cout << playerBat.y << "\n";
+    //std::cout << playerBat.y << "\n";
 }
 
 // F. MOVE BALL
-void MoveBall(Ball& ball) {
+void MoveBall(Ball& ball)
+{
     ball.centerX-=ball.speedX;
     ball.centerY-=ball.speedY;
 }
@@ -117,6 +118,7 @@ void CheckCollisionBatBallBorders(Ball& ball, Rectangle playerBatRec, Rectangle 
     ballCenter = {(float)ball.centerX, (float)ball.centerY};
     float maxSpeedY = 6.0f;
 
+    // Check collisions between player and ball
     if (CheckCollisionCircleRec(ballCenter, (float)ball.radius, playerBatRec))
     {
         float batMiddleY = playerBatRec.y + (playerBatRec.height / 2.0f);
@@ -124,8 +126,9 @@ void CheckCollisionBatBallBorders(Ball& ball, Rectangle playerBatRec, Rectangle 
 
         ball.speedX = ball.speedX * (-1); // Change ball direction
         ball.speedY = -(normalizedHit*maxSpeedY); // Change ball Y
-    };
+    }
 
+    // Check collisions between enemy and ball
     if (CheckCollisionCircleRec(ballCenter, (float)ball.radius, enemyBatRec))
     {
         float batMiddleY = enemyBatRec.y + (enemyBatRec.height / 2.0f);
@@ -133,8 +136,9 @@ void CheckCollisionBatBallBorders(Ball& ball, Rectangle playerBatRec, Rectangle 
 
         ball.speedX = ball.speedX * (-1); // Change ball direction
         ball.speedY = -(normalizedHit*maxSpeedY); // Change ball Y
-    };
+    }
 
+    // Check collisions between ball and top and bottom walls
     if (ball.centerY < (0+ball.radius)) {ball.speedY*=(-1);}
     if (ball.centerY > WindowInfo::height - ball.radius) {ball.speedY*=(-1);}
 }
@@ -172,9 +176,9 @@ int main()
         BLUE
     };
 
-    Rectangle playerBatRec;
-    Rectangle enemyBatRec;
-    Vector2 ballCenter;
+    Rectangle playerBatRec = {};
+    Rectangle enemyBatRec = {};
+    Vector2 ballCenter = {};
     
     // Window
     InitWindow(WindowInfo::width, WindowInfo::height, WindowInfo::title);
