@@ -4,7 +4,7 @@ Repository with my practice projects while learning C++.
 
 These games and programs aren't meant to be finished or polished — I build them purely to learn and practice C++.
 
-**How to Build & Run any of my projects (Windows):**
+**How to Build & Run some of my projects (Windows):**
 
 ```bash
 git clone https://github.com/Lukasnik/cpp-practice.git
@@ -30,6 +30,8 @@ For example:
 3. `g++ main.cpp -o main`
 
 4. `./main.exe`
+   
+Note: Some projects require extra libraries, such as Raylib, to run.
 
 ## Projects
 
@@ -86,7 +88,7 @@ Everyone knows the game.
 Everyone knows Pong.
 
 <p align="center">
-  <img src="04_Pong\media\pong-preview.gif" width="400" alt="Snake preview">
+  <img src="04_Pong\media\pong-preview.gif" width="400" alt="Pong preview">
 </p>
 
 **Learned:**
