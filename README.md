@@ -110,3 +110,4 @@ This game is actually fully playable. You can even win.
 **Learned:**
 - [x] Vectors inside structs
 - [x] enum class for different states (MENU, PLAYING, GAME OVER...)
+- [x] Multiple files for code
