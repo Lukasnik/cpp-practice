@@ -96,3 +96,17 @@ Everyone knows Pong.
 - [x] Code finally looks much much cleaner
 - [x] Well organized and pretty code
 - [x] Functions don't require hundreds of args to work
+
+---
+
+### *05_Breakout*
+
+This game is actually fully playable. You can even win.
+
+<p align="center">
+  <img src="05_Breakout\media\breakout-preview.gif" width="400" alt="Breakout preview">
+</p>
+
+**Learned:**
+- [x] Vectors inside structs
+- [x] enum class for different states (MENU, PLAYING, GAME OVER...)
